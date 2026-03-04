@@ -3,10 +3,10 @@ import NavBar from "./NavBar";
 
 export default function Layout() {
   return (
-    <div style={{ maxWidth: 900, margin: "0 auto", padding: 20 }}>
-      <Outlet />
-
-      <div style={{ height: 70 }}></div>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <main className="mx-auto max-w-6xl px-6 py-8 pb-24">
+        <Outlet />
+      </main>
 
       <NavBar />
     </div>

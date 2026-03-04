@@ -1,56 +1,30 @@
 import { NavLink } from "react-router-dom";
 
-export default function NavBar() {
-  const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-    padding: "10px 14px",
-    borderRadius: "10px",
-    textDecoration: "none",
-    border: "1px solid #ddd",
-    fontWeight: 600,
-    color: "black",
-    opacity: isActive ? 1 : 0.6,
-  });
-
+function Item(props: { to: string; label: string }) {
   return (
-    <div
-      style={{
-        position: "fixed",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        background: "white",
-        borderTop: "1px solid #eee",
-      }}
+    <NavLink
+      to={props.to}
+      className={({ isActive }) =>
+        `px-4 py-2 rounded-xl text-sm font-semibold transition ${
+          isActive
+            ? "bg-blue-500 text-white"
+            : "text-slate-600 hover:bg-slate-200"
+        }`
+      }
     >
-      <div
-        style={{
-          maxWidth: 900,
-          margin: "0 auto",
-          padding: 10,
-          display: "flex",
-          justifyContent: "space-between",
-        }}
-      >
-        <NavLink to="/" style={linkStyle}>
-          Dashboard
-        </NavLink>
+      {props.label}
+    </NavLink>
+  );
+}
 
-        <NavLink to="/trends" style={linkStyle}>
-          Trends
-        </NavLink>
-
-        <NavLink to="/alerts" style={linkStyle}>
-          Alerts
-        </NavLink>
-
-        <NavLink to="/history" style={linkStyle}>
-          History
-        </NavLink>
-
-        <NavLink to="/profile" style={linkStyle}>
-          Profile
-        </NavLink>
-      </div>
+export default function NavBar() {
+  return (
+    <div className="fixed bottom-0 left-0 right-0 border-t bg-white p-4 flex justify-center gap-4 shadow-sm">
+      <Item to="/" label="Dashboard" />
+      <Item to="/trends" label="Trends" />
+      <Item to="/alerts" label="Alerts" />
+      <Item to="/history" label="History" />
+      <Item to="/profile" label="Profile" />
     </div>
   );
 }
